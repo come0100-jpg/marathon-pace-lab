@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="7sjiQkniqBEq8O-aoL6-lUir7AMXsJ01keIUMbL_LYg">
+  <title>Marathon Pace & Ability Lab — Pace, VDOT, Race Predictor & Split Calculator</title>
+  <meta name="description" content="Free marathon pace and ability calculators: distance & time to pace, VDOT estimate and runner grade, race predictor, Daniels training zones, race split tables, and target-time reverse calculator. English & Korean, nothing uploaded.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://come0100-jpg.github.io/marathon-pace-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Marathon Pace & Ability Lab">
+  <meta property="og:title" content="Marathon Pace & Ability Lab — Pace, VDOT, Race Predictor & Splits">
+  <meta property="og:description" content="Free calculators for runners: distance & time to pace and VDOT ability grade, race predictor, Daniels training zones, race split tables, and target-time reverse calculator. English & Korean.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/marathon-pace-lab/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#b91c1c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b91c1c'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EMP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=20261218a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Marathon Pace & Ability Lab",
+    "url": "https://come0100-jpg.github.io/marathon-pace-lab/",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["en", "ko"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free marathon pace and ability calculators: distance and time to pace, VDOT estimate and runner grade, race predictor, Daniels training zones, race split tables, and target-time reverse calculator.",
+    "publisher": { "@type": "Organization", "name": "Everyday Smart Living", "url": "https://everydaysmartliving-tips.blogspot.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculators</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Marathon Pace & Ability Lab home">
+        <span class="brand-mark" aria-hidden="true">MP</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand">Marathon Pace & Ability Lab</span>
+          <span class="brand-tag" data-i18n="brandTag">by Everyday Smart Living</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+          <span id="lang-label">한국어</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label" id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero container" id="top">
+    <p class="eyebrow" data-i18n="heroEyebrow">Free · No sign-up · Runs entirely in your browser</p>
+    <h1 data-i18n-html="heroTitle">Know your pace. <em>Know your level.</em></h1>
+    <p class="lede" data-i18n="heroLede">Turn a distance and a finish time into pace, estimated VDOT, a runner ability grade, race predictions, Daniels training zones, and a race-day split table — instantly. Your inputs never leave this page.</p>
+    <nav class="hero-nav" aria-label="Calculator sections">
+      <a href="#pace" data-i18n="navPace">Pace & Ability</a>
+      <a href="#predict" data-i18n="navPredict">Race Predictor</a>
+      <a href="#zones" data-i18n="navZones">Training Zones</a>
+      <a href="#splits" data-i18n="navSplits">Race Splits</a>
+      <a href="#target" data-i18n="navTarget">Target Time</a>
+    </nav>
+  </section>
+
+  <main id="main">
+
+    <!-- 1. Pace & Ability -->
+    <section class="calc-section" id="pace">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">01</p>
+          <h2 data-i18n="paceTitle">Distance & Time → Pace & Ability</h2>
+          <p class="section-sub" data-i18n="paceSub">Enter any distance and finish time. Get pace per km and per mile, average speed, an estimated VDOT (Daniels & Gilbert), and the ability grade that level puts you in.</p>
+        </div>
+        <div class="calc-card">
+          <div class="field-row">
+            <div class="field">
+              <label for="p-distance" data-i18n="fDistance">Distance</label>
+              <input type="number" id="p-distance" min="0.1" step="0.001" inputmode="decimal" value="42.195">
+              <div class="preset-row" id="p-presets">
+                <button type="button" data-km="5">5K</button>
+                <button type="button" data-km="10">10K</button>
+                <button type="button" data-km="21.0975">Half</button>
+                <button type="button" data-km="42.195" class="is-active">Full</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p-time" data-i18n="fTime">Finish time (HH:MM:SS)</label>
+              <input type="text" id="p-time" inputmode="numeric" value="3:30:00" placeholder="3:30:00" autocomplete="off">
+            </div>
+            <div class="field field-narrow">
+              <label for="p-unit" data-i18n="fUnit">Units</label>
+              <select id="p-unit">
+                <option value="km">Kilometers</option>
+                <option value="mi">Miles</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-grid" id="pace-results" aria-live="polite">
+            <div class="result-card result-hero">
+              <p class="result-label" data-i18n="rPaceKm">Pace per kilometer</p>
+              <p class="result-value" id="r-pace-km">—</p>
+            </div>
+            <div class="result-card">
+              <p class="result-label" data-i18n="rPaceMi">Pace per mile</p>
+              <p class="result-value" id="r-pace-mi">—</p>
+            </div>
+            <div class="result-card">
+              <p class="result-label" data-i18n="rSpeed">Speed</p>
+              <p class="result-value" id="r-speed">—</p>
+            </div>
+            <div class="result-card">
+              <p class="result-label" data-i18n="rVdot">Estimated VDOT</p>
+              <p class="result-value" id="r-vdot">—</p>
+            </div>
+          </div>
+          <div class="ability-band" id="ability-band">
+            <p class="ability-grade" id="r-grade">—</p>
+            <p class="ability-note" id="r-grade-note">—</p>
+            <div class="ability-bar"><span id="ability-fill"></span></div>
+            <p class="ability-percent" id="r-percentile">—</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Race Predictor -->
+    <section class="calc-section calc-alt" id="predict">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">02</p>
+          <h2 data-i18n="predTitle">Race Predictor</h2>
+          <p class="section-sub" data-i18n="predSub">From one known result, Riegel's formula (exponent 1.06) and the VDOT tables estimate what the same fitness is worth at other distances — with the pace each demands.</p>
+        </div>
+        <div class="calc-card">
+          <p class="calc-note" data-i18n="predSource">Uses the distance and time from the Pace & Ability calculator above.</p>
+          <div class="table-wrap">
+            <table class="data-table" id="pred-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thDist">Distance</th>
+                  <th data-i18n="thTime">Predicted time</th>
+                  <th data-i18n="thPaceKm">Pace / km</th>
+                  <th data-i18n="thPaceMi">Pace / mi</th>
+                </tr>
+              </thead>
+              <tbody id="pred-body"></tbody>
+            </table>
+          </div>
+          <p class="calc-footnote" data-i18n="predFoot">Predictions assume comparable training for the new distance and similar conditions. Marathons predicted from short races tend to be optimistic.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Training Zones -->
+    <section class="calc-section" id="zones">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">03</p>
+          <h2 data-i18n="zoneTitle">Training Pace Zones</h2>
+          <p class="section-sub" data-i18n="zoneSub">The five Daniels training zones derived from your estimated VDOT — each with its purpose, so easy days stay easy and hard days earn their keep.</p>
+        </div>
+        <div class="calc-card">
+          <div class="table-wrap">
+            <table class="data-table" id="zone-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thZone">Zone</th>
+                  <th data-i18n="thPurpose">Purpose</th>
+                  <th data-i18n="thPaceKm">Pace / km</th>
+                  <th data-i18n="thPaceMi">Pace / mi</th>
+                </tr>
+              </thead>
+              <tbody id="zone-body"></tbody>
+            </table>
+          </div>
+          <p class="calc-footnote" data-i18n="zoneFoot">E easy · M marathon-pace · T threshold · I interval · R repetition. Most runners feel best around 80% easy, 20% hard.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Race Splits -->
+    <section class="calc-section calc-alt" id="splits">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">04</p>
+          <h2 data-i18n="splitTitle">Race Split Calculator</h2>
+          <p class="section-sub" data-i18n="splitSub">A checkpoint table for your race: cumulative time at every 5&nbsp;km mark, half-way, and the finish — even splits, or a gentle negative split that banks seconds late.</p>
+        </div>
+        <div class="calc-card">
+          <div class="field-row">
+            <div class="field">
+              <label for="s-dist" data-i18n="fRaceDist">Race distance</label>
+              <select id="s-dist">
+                <option value="21.0975" data-i18n="halfOpt">Half Marathon — 21.0975 km</option>
+                <option value="42.195" selected data-i18n="fullOpt">Marathon — 42.195 km</option>
+                <option value="10" data-i18n="tenOpt">10K</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s-strategy" data-i18n="fStrategy">Strategy</label>
+              <select id="s-strategy">
+                <option value="even" data-i18n="evenOpt">Even split</option>
+                <option value="neg2" data-i18n="negOpt">Negative split (−2% second half)</option>
+              </select>
+            </div>
+            <div class="field field-narrow">
+              <label for="s-finish" data-i18n="fFinish">Finish time</label>
+              <input type="text" id="s-finish" inputmode="numeric" value="3:30:00" placeholder="3:30:00" autocomplete="off">
+            </div>
+          </div>
+          <div class="table-actions">
+            <button type="button" class="btn btn-ghost" id="s-copy" data-i18n="copyBtn">Copy table</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="split-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thMark">Mark</th>
+                  <th data-i18n="thCum">Cumulative time</th>
+                  <th data-i18n="thSeg">Segment pace / km</th>
+                </tr>
+              </thead>
+              <tbody id="split-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Target Time -->
+    <section class="calc-section" id="target">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">05</p>
+          <h2 data-i18n="targetTitle">Target Time → Required Pace</h2>
+          <p class="section-sub" data-i18n="targetSub">Pick a goal or type your own. See the pace every kilometre (and every mile) has to carry to get you there.</p>
+        </div>
+        <div class="calc-card">
+          <div class="preset-row" id="t-presets">
+            <button type="button" data-km="42.195" data-time="3:00:00">Sub-3:00 Marathon</button>
+            <button type="button" data-km="42.195" data-time="3:30:00">Sub-3:30 Marathon</button>
+            <button type="button" data-km="42.195" data-time="4:00:00">Sub-4:00 Marathon</button>
+            <button type="button" data-km="21.0975" data-time="1:45:00">Sub-1:45 Half</button>
+            <button type="button" data-km="21.0975" data-time="2:00:00">Sub-2:00 Half</button>
+            <button type="button" data-km="10" data-time="00:50:00">10K in 50:00</button>
+            <button type="button" data-km="5" data-time="00:25:00">5K in 25:00</button>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="t-distance" data-i18n="fDistance2">Distance (km or mi)</label>
+              <input type="number" id="t-distance" min="0.1" step="0.001" inputmode="decimal" value="42.195">
+            </div>
+            <div class="field">
+              <label for="t-time" data-i18n="fTargetTime">Target time (HH:MM:SS)</label>
+              <input type="text" id="t-time" inputmode="numeric" value="3:30:00" placeholder="3:30:00" autocomplete="off">
+            </div>
+            <div class="field field-narrow">
+              <label for="t-unit" data-i18n="fUnit2">Units</label>
+              <select id="t-unit">
+                <option value="km">Kilometers</option>
+                <option value="mi">Miles</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-grid" aria-live="polite">
+            <div class="result-card result-hero">
+              <p class="result-label" data-i18n="rReqPace">Required pace</p>
+              <p class="result-value" id="r-target-pace">—</p>
+            </div>
+            <div class="result-card">
+              <p class="result-label" data-i18n="rReqSpeed">Required speed</p>
+              <p class="result-value" id="r-target-speed">—</p>
+            </div>
+            <div class="result-card">
+              <p class="result-label" data-i18n="r400m">Every 400 m lap</p>
+              <p class="result-value" id="r-target-400">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Affiliate gear -->
+    <section class="gear-section" id="gear">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">06</p>
+          <h2 data-i18n="gearTitle">Recommended Marathon & Running Gear</h2>
+          <p class="section-sub" data-i18n="gearSub">What you train in matters. A few running staples our calculators keep sending people back to — all shipped worldwide from AliExpress.</p>
+        </div>
+        <div class="gear-grid">
+          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c3mmrc3b" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat">GPS watch</p>
+            <p class="gear-name">T-RX 4 GPS Sport Smart Watch</p>
+            <p class="gear-desc" data-i18n="gearWatch">Built-in GPS and a waterproof sport body — track pace and heart rate on every interval session.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c3uBGn9b" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat">Hydration</p>
+            <p class="gear-name">Running Hydration Vest</p>
+            <p class="gear-desc" data-i18n="gearVest">A light, water-resistant vest that carries flasks and a phone without bouncing on long runs.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c2vQNWbF" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat">Race belt</p>
+            <p class="gear-name">Marathon Trail Running Waist Pack</p>
+            <p class="gear-desc" data-i18n="gearBelt">Phone, gels and a bottle at the waist — the pack for race-day logistics and long-run fueling.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c3bPQgFF" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat">Socks</p>
+            <p class="gear-name">Cushioned Athletic Running Socks (2 pairs)</p>
+            <p class="gear-desc" data-i18n="gearSocks">Mid-cushion running socks that keep blisters out of the race-day conversation.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c4TruQ5r" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat">Recovery</p>
+            <p class="gear-name">Booster Massage Gun</p>
+            <p class="gear-desc" data-i18n="gearGun">A compact fascia gun for the day-after quads — recovery is part of the plan, not a reward.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+        </div>
+        <p class="disclosure" data-i18n="disclosure">Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand" data-i18n="brand">Marathon Pace & Ability Lab</p>
+        <p class="footer-text"><span data-i18n="footerText1">Running calculators from the</span> <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a>.</p>
+      </div>
+      <div class="footer-links footer-downloads">
+        <p class="footer-links-title" data-i18n="footerShop">Digital downloads & templates</p>
+        <p class="footer-note-inline" data-i18n="footerShopNote">Printable planners, 4K wallpapers and video loops made by the same studio.</p>
+        <ul>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener">2027 Minimalist Planner & Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-vertical-video-loops-pack" target="_blank" rel="noopener">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title" data-i18n="footerAlso">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/creator-text-tools/" target="_blank" rel="noopener">Creator Text Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/quick-file-converter/" target="_blank" rel="noopener">Quick File Converter</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">Estimates are for planning only — individual ability, weather and course profile all vary. Your inputs stay in your browser and are never uploaded or saved. The download links above are a small shop from the same studio; they open Gumroad and nothing about your input is shared with it.</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy" data-i18n="footerTagline">Know your pace. Know your level.</p>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261218a" defer></script>
+</body>
+</html>
