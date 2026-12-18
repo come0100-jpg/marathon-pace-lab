@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#b91c1c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b91c1c'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EMP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261218a">
+  <link rel="stylesheet" href="style.css?v=20261218b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -112,6 +112,10 @@
                 <option value="mi">Miles</option>
               </select>
             </div>
+          </div>
+          <div class="example-row">
+            <button type="button" class="btn btn-example" id="p-example" data-i18n="exampleBtn">Try 7:00/mi example</button>
+            <p class="example-hint" data-i18n="exampleHint">Fills in 1 mile and 7:00 — shows pace per km and estimated VDOT instantly.</p>
           </div>
           <div class="result-grid" id="pace-results" aria-live="polite">
             <div class="result-card result-hero">
@@ -242,6 +246,17 @@
             </table>
           </div>
         </div>
+        <aside class="pace-kit-card" id="pace-kit" aria-labelledby="pace-kit-title">
+          <div class="pace-kit-copy">
+            <p class="pace-kit-eyebrow" data-i18n="kitEyebrow">Race-day next step</p>
+            <h3 class="pace-kit-title" id="pace-kit-title" data-i18n="kitTitle">Printable Race Pace Band &amp; 4-Week Training Log</h3>
+            <p class="pace-kit-desc" data-i18n="kitDesc">Turn the split table above into a wrist-sized pace band you can print and wear on race day — plus a 4-week training log to record every run on the way to the start line.</p>
+          </div>
+          <div class="pace-kit-action">
+            <a class="btn btn-primary gumroad-link" id="kit-gumroad-link" href="https://comealive8.gumroad.com?utm_source=marathon_pace_lab&amp;utm_medium=splits_card&amp;utm_campaign=race_pace_log" target="_blank" rel="noopener" data-gumroad-placement="splits_card" data-i18n="kitCta">See the printable pace band &amp; training log ↗</a>
+            <p class="pace-kit-note" data-i18n="kitNote">Opens our Gumroad store in a new tab.</p>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -307,31 +322,31 @@
           <p class="section-sub" data-i18n="gearSub">What you train in matters. A few running staples our calculators keep sending people back to — all shipped worldwide from AliExpress.</p>
         </div>
         <div class="gear-grid">
-          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c3mmrc3b" target="_blank" rel="sponsored nofollow noopener">
+          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c3mmrc3b" target="_blank" rel="sponsored nofollow noopener" data-affiliate="aliexpress" data-item-name="T-RX 4 GPS Sport Smart Watch">
             <p class="gear-cat">GPS watch</p>
             <p class="gear-name">T-RX 4 GPS Sport Smart Watch</p>
             <p class="gear-desc" data-i18n="gearWatch">Built-in GPS and a waterproof sport body — track pace and heart rate on every interval session.</p>
             <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
           </a>
-          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c3uBGn9b" target="_blank" rel="sponsored nofollow noopener">
+          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c3uBGn9b" target="_blank" rel="sponsored nofollow noopener" data-affiliate="aliexpress" data-item-name="Running Hydration Vest">
             <p class="gear-cat">Hydration</p>
             <p class="gear-name">Running Hydration Vest</p>
             <p class="gear-desc" data-i18n="gearVest">A light, water-resistant vest that carries flasks and a phone without bouncing on long runs.</p>
             <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
           </a>
-          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c2vQNWbF" target="_blank" rel="sponsored nofollow noopener">
+          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c2vQNWbF" target="_blank" rel="sponsored nofollow noopener" data-affiliate="aliexpress" data-item-name="Marathon Trail Running Waist Pack">
             <p class="gear-cat">Race belt</p>
             <p class="gear-name">Marathon Trail Running Waist Pack</p>
             <p class="gear-desc" data-i18n="gearBelt">Phone, gels and a bottle at the waist — the pack for race-day logistics and long-run fueling.</p>
             <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
           </a>
-          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c3bPQgFF" target="_blank" rel="sponsored nofollow noopener">
+          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c3bPQgFF" target="_blank" rel="sponsored nofollow noopener" data-affiliate="aliexpress" data-item-name="Cushioned Athletic Running Socks (2 pairs)">
             <p class="gear-cat">Socks</p>
             <p class="gear-name">Cushioned Athletic Running Socks (2 pairs)</p>
             <p class="gear-desc" data-i18n="gearSocks">Mid-cushion running socks that keep blisters out of the race-day conversation.</p>
             <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
           </a>
-          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c4TruQ5r" target="_blank" rel="sponsored nofollow noopener">
+          <a class="gear-card" href="https://s.click.aliexpress.com/e/_c4TruQ5r" target="_blank" rel="sponsored nofollow noopener" data-affiliate="aliexpress" data-item-name="Booster Massage Gun">
             <p class="gear-cat">Recovery</p>
             <p class="gear-name">Booster Massage Gun</p>
             <p class="gear-desc" data-i18n="gearGun">A compact fascia gun for the day-after quads — recovery is part of the plan, not a reward.</p>
@@ -354,10 +369,10 @@
         <p class="footer-links-title" data-i18n="footerShop">Digital downloads & templates</p>
         <p class="footer-note-inline" data-i18n="footerShopNote">Printable planners, 4K wallpapers and video loops made by the same studio.</p>
         <ul>
-          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener">2027 Minimalist Planner & Calendar</a> <span class="price-tag">$5.99</span></li>
-          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
-          <li><a href="https://comealive8.gumroad.com/l/aesthetic-vertical-video-loops-pack" target="_blank" rel="noopener">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
-          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner?utm_source=marathon_pace_lab&amp;utm_medium=footer&amp;utm_campaign=2027_minimalist_planner" target="_blank" rel="noopener" data-gumroad-placement="footer">2027 Minimalist Planner & Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack?utm_source=marathon_pace_lab&amp;utm_medium=footer&amp;utm_campaign=4k_aesthetic_wallpaper_pack" target="_blank" rel="noopener" data-gumroad-placement="footer">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-vertical-video-loops-pack?utm_source=marathon_pace_lab&amp;utm_medium=footer&amp;utm_campaign=aesthetic_vertical_video_loops_pack" target="_blank" rel="noopener" data-gumroad-placement="footer">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com?utm_source=marathon_pace_lab&amp;utm_medium=footer&amp;utm_campaign=store" target="_blank" rel="noopener" data-gumroad-placement="footer"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
       <div class="footer-links">
@@ -379,6 +394,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261218a" defer></script>
+  <script src="app.js?v=20261218b" defer></script>
 </body>
 </html>

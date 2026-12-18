@@ -12,9 +12,12 @@ Free, browser-only marathon pace and ability calculators: https://come0100-jpg.g
 
 **Extras**
 
-- English / 한국어 toggle (default English), dark mode toggle.
+- English / 한국어 toggle (default English), dark mode toggle. A URL parameter `?lang=ko` or `?lang=en` (e.g. `?lang=ko#pace`) overrides the stored preference on load and jumps straight to that calculator tab, even when the link carries extra query text after the hash (`?lang=ko#pace&utm_source=naver_blog`).
+- One-click **Try 7:00/mi example / 1마일 7분 예시** button in the Pace & Ability card: fills in 1 mile and 7:00 and calculates pace per km, VDOT and runner grade immediately.
+- Runner resource card under the Race Split table linking to the Gumroad store for the printable race pace band & 4-week training log (`utm_source=marathon_pace_lab&utm_medium=splits_card&utm_campaign=race_pace_log`).
 - Runs 100% client-side; nothing is uploaded or stored beyond the theme/language preference in `localStorage`.
 - "Recommended Marathon & Running Gear" section with AliExpress affiliate links (`rel="sponsored nofollow"`, disclosed).
+- GA4 (`G-DNGVSZ3SN9`) events: `blog_referral_landing` (once per load when `utm_source` is in the URL), `example_pace_click`, `gumroad_click` (`placement`, `utm_source`) and `affiliate_click` (`item_name`, `tracking_id: utility-marathon-gear`).
 
 **Tech**
 

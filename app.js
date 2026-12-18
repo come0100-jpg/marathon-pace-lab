@@ -49,6 +49,33 @@
     return secToClock(secPerUnit, false) + ' /' + unit;
   }
 
+  /* ----------------------------------------------------------- URL & GA4 */
+
+  // Reads a query parameter from the normal search string, or from a query
+  // tucked after the hash (e.g. ?lang=ko#pace&utm_source=blog).
+  function searchParam(name) {
+    var val = '';
+    try { val = new URLSearchParams(window.location.search).get(name) || ''; } catch (e) { val = ''; }
+    if (val) return val;
+    var h = window.location.hash || '';
+    var q = '';
+    var i = h.indexOf('?');
+    if (i >= 0) { q = h.slice(i + 1); }
+    else {
+      var j = h.indexOf('&');
+      if (j >= 0) q = h.slice(j + 1);
+    }
+    if (!q) return '';
+    try { return new URLSearchParams(q).get(name) || ''; } catch (e2) { return ''; }
+  }
+
+  // GA4 event helper — analytics must never break a calculation.
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    } catch (e) { /* ignore */ }
+  }
+
   /* ------------------------------------------------ Daniels/Gilbert VDOT  */
 
   // v in m/min. Returns aerobic power (VO2) demanded by velocity v.
@@ -200,7 +227,14 @@
       // dynamic
       gradePrefix: 'Runner grade: ',
       percentile: 'Roughly the top {p}% of race finishers reach this level.',
-      copyOk: 'Table copied!'
+      copyOk: 'Table copied!',
+      exampleBtn: 'Try 7:00/mi example',
+      exampleHint: 'Fills in 1 mile and 7:00 — shows pace per km and estimated VDOT instantly.',
+      kitEyebrow: 'Race-day next step',
+      kitTitle: 'Printable Race Pace Band & 4-Week Training Log',
+      kitDesc: 'Turn the split table above into a wrist-sized pace band you can print and wear on race day — plus a 4-week training log to record every run on the way to the start line.',
+      kitCta: 'See the printable pace band & training log ↗',
+      kitNote: 'Opens our Gumroad store in a new tab.'
     },
     ko: {
       brand: '마라톤 페이스 & 능력치 랩',
@@ -251,7 +285,14 @@
       footerTagline: '내 페이스를 알자. 내 수준도 알자.',
       gradePrefix: '러너 등급: ',
       percentile: '대회 완주자 기준 상위 약 {p}% 수준입니다.',
-      copyOk: '표를 복사했습니다!'
+      copyOk: '표를 복사했습니다!',
+      exampleBtn: '1마일 7분 예시',
+      exampleHint: '1마일을 7분에 달린 기록으로 페이스와 VDOT를 바로 계산합니다.',
+      kitEyebrow: '구간 표를 다 만든 러너를 위한 다음 자료',
+      kitTitle: '인쇄용 레이스 페이스표 + 4주 훈련 기록지',
+      kitDesc: '위에서 계산한 구간 기록을 대회 당일 손목에 차는 인쇄용 페이스표로 만들고, 출발선까지 이어지는 4주 훈련을 기록지에 남겨 보세요.',
+      kitCta: '인쇄용 페이스표·훈련 기록지 보러가기 ↗',
+      kitNote: '새 탭에서 Gumroad 스토어가 열립니다.'
     }
   };
 
@@ -506,13 +547,99 @@
   }
 
   function initLang() {
+    // ?lang=ko / ?lang=en in the URL wins over the stored preference.
+    var urlLang = (searchParam('lang') || '').toLowerCase();
     var stored = null;
     try { stored = localStorage.getItem('mpl-lang'); } catch (e) { /* ignore */ }
-    if (stored === 'ko') state.lang = 'ko';
+    if (urlLang === 'ko' || urlLang === 'en') {
+      state.lang = urlLang;
+      try { localStorage.setItem('mpl-lang', urlLang); } catch (e) { /* ignore */ }
+    } else if (stored === 'ko' || stored === 'en') {
+      state.lang = stored;
+    }
     $('lang-toggle').addEventListener('click', function () {
       state.lang = state.lang === 'en' ? 'ko' : 'en';
       try { localStorage.setItem('mpl-lang', state.lang); } catch (e) { /* ignore */ }
       applyLang();
+    });
+  }
+
+  // Links like ?lang=ko#pace&utm_source=blog carry extra text inside the hash,
+  // so the browser cannot find the anchor itself — jump there once layout settles.
+  function jumpToHashTarget() {
+    var raw = window.location.hash ? window.location.hash.slice(1) : '';
+    if (!raw) return;
+    if (document.getElementById(raw)) return; // plain #section: browser already jumped
+    var head = raw.split(/[&?]/)[0] || '';
+    var id = head;
+    try { id = decodeURIComponent(head); } catch (e) { /* keep raw */ }
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    el.scrollIntoView();
+    root.style.scrollBehavior = prev;
+  }
+
+  function initExample() {
+    var btn = $('p-example');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      track('example_pace_click', { lang: state.lang, distance_mi: 1, time_sec: 420 });
+      state.unit = 'mi';
+      $('p-unit').value = 'mi';
+      state.timeTouched = false;
+      $('p-distance').value = '1';
+      $('p-time').value = '7:00';
+      var presetBtns = $('p-presets').querySelectorAll('button');
+      for (var i = 0; i < presetBtns.length; i++) presetBtns[i].classList.remove('is-active');
+      readPaceInput();
+    });
+  }
+
+  function initTracking() {
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!el) return;
+
+      if (el.hasAttribute('data-affiliate')) {
+        var nameEl = el.querySelector('.gear-name');
+        track('affiliate_click', {
+          item_name: el.getAttribute('data-item-name') || (nameEl ? nameEl.textContent.trim() : ''),
+          tracking_id: 'utility-marathon-gear',
+          link_url: el.href
+        });
+        return;
+      }
+
+      var href = el.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') >= 0) {
+        var placement = el.getAttribute('data-gumroad-placement');
+        if (!placement) placement = (el.closest && el.closest('#splits')) ? 'splits_card' : 'footer';
+        var utmSource = '';
+        try { utmSource = new URL(el.href, window.location.href).searchParams.get('utm_source') || ''; } catch (e2) { utmSource = ''; }
+        track('gumroad_click', {
+          placement: placement,
+          utm_source: utmSource || 'marathon_pace_lab',
+          link_url: el.href
+        });
+      }
+    });
+  }
+
+  // One event per page load when a visitor arrives from a blog / campaign link.
+  function trackLanding() {
+    var src = searchParam('utm_source');
+    if (!src) return;
+    if (window.__mplLandingTracked) return;
+    window.__mplLandingTracked = true;
+    track('blog_referral_landing', {
+      utm_source: src,
+      utm_medium: searchParam('utm_medium'),
+      utm_campaign: searchParam('utm_campaign'),
+      lang: state.lang
     });
   }
 
@@ -570,6 +697,8 @@
     initPresets();
     initUnit();
     initSplitsCopy();
+    initExample();
+    initTracking();
 
     $('p-distance').addEventListener('input', function () {
       var v = parseFloat(this.value);
@@ -590,6 +719,8 @@
     if (y) y.textContent = String(new Date().getFullYear());
 
     applyLang();
+    jumpToHashTarget();
+    trackLanding();
   }
 
   if (document.readyState === 'loading') {
