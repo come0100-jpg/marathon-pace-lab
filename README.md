@@ -17,7 +17,7 @@ Free, browser-only marathon pace and ability calculators: https://come0100-jpg.g
 - Runner resource card under the Race Split table linking to the Gumroad store for the printable race pace band & 4-week training log (`utm_source=marathon_pace_lab&utm_medium=splits_card&utm_campaign=race_pace_log`).
 - Runs 100% client-side; nothing is uploaded or stored beyond the theme/language preference in `localStorage`.
 - "Recommended Marathon & Running Gear" section with AliExpress affiliate links (`rel="sponsored nofollow"`, disclosed).
-- GA4 (`G-DNGVSZ3SN9`) events: `blog_referral_landing` (once per load when `utm_source` is in the URL), `example_pace_click`, `gumroad_click` (`placement`, `utm_source`) and `affiliate_click` (`item_name`, `tracking_id: utility-marathon-gear`).
+- GA4 (`G-DNGVSZ3SN9`) events: `blog_referral_landing` (once per load when `utm_source` is in the URL), `example_pace_click`, `gumroad_click` (`placement`, `utm_source`) and `affiliate_click` (`item_name`, `affiliate_tracking_id: utility-marathon-gear`; the param is not named `tracking_id` because gtag reserves that name for its own measurement ID `tid` and would overwrite `G-DNGVSZ3SN9`).
 
 **Tech**
 

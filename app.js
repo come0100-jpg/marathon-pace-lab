@@ -606,9 +606,12 @@
 
       if (el.hasAttribute('data-affiliate')) {
         var nameEl = el.querySelector('.gear-name');
+        // Note: gtag treats a param literally named "tracking_id" as its own
+        // measurement ID (tid) field and would overwrite G-DNGVSZ3SN9, so the
+        // affiliate tracking ID travels as affiliate_tracking_id.
         track('affiliate_click', {
           item_name: el.getAttribute('data-item-name') || (nameEl ? nameEl.textContent.trim() : ''),
-          tracking_id: 'utility-marathon-gear',
+          affiliate_tracking_id: 'utility-marathon-gear',
           link_url: el.href
         });
         return;
