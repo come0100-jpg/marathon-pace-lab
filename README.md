@@ -18,4 +18,4 @@ Free, browser-only marathon pace and ability calculators: https://come0100-jpg.g
 
 **Tech**
 
-Static HTML/CSS/JS, no build step, no external dependencies. Deployed with GitHub Pages from `main`.
+Static HTML/CSS/JS, no build step, all libraries local (the only external script is the Google Analytics 4 tag, `G-DNGVSZ3SN9`). Deployed with GitHub Pages from `main`.
