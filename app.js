@@ -234,7 +234,7 @@
       kitTitle: 'Printable Race Pace Band & 4-Week Training Log',
       kitDesc: 'Turn the split table above into a wrist-sized pace band you can print and wear on race day — plus a 4-week training log to record every run on the way to the start line.',
       kitCta: 'See the printable pace band & training log ↗',
-      kitNote: 'Opens our Gumroad store in a new tab.'
+      kitNote: 'Opens the printable pace band kit on Gumroad in a new tab.'
     },
     ko: {
       brand: '마라톤 페이스 & 능력치 랩',
@@ -292,7 +292,7 @@
       kitTitle: '인쇄용 레이스 페이스표 + 4주 훈련 기록지',
       kitDesc: '위에서 계산한 구간 기록을 대회 당일 손목에 차는 인쇄용 페이스표로 만들고, 출발선까지 이어지는 4주 훈련을 기록지에 남겨 보세요.',
       kitCta: '인쇄용 페이스표·훈련 기록지 보러가기 ↗',
-      kitNote: '새 탭에서 Gumroad 스토어가 열립니다.'
+      kitNote: '새 탭에서 Gumroad의 인쇄용 페이스표 키트 페이지가 열립니다.'
     }
   };
 
